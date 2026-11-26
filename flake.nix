@@ -30,7 +30,12 @@
           pkgs = pkgsFor.${system};
         in
         {
-          inherit (pkgs) rpi rpi-orchestrator rpi-subagents;
+          inherit (pkgs)
+            rpi
+            rpi-mcp-adapter
+            rpi-orchestrator
+            rpi-subagents
+            ;
           default = pkgs.rpi;
         }
       );
@@ -41,7 +46,12 @@
           pkgs = pkgsFor.${system};
         in
         {
-          inherit (pkgs) rpi rpi-orchestrator rpi-subagents;
+          inherit (pkgs)
+            rpi
+            rpi-mcp-adapter
+            rpi-orchestrator
+            rpi-subagents
+            ;
           rpi-version = pkgs.rpi.tests.version;
         }
       );
