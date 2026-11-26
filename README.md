@@ -18,7 +18,7 @@ nix run github:AleAndForCode/rpi-nix -- --version
 
 | Attribute | Version | Source |
 | --- | --- | --- |
-| `rpi` (also `default`) | 0.28.0 | GitHub tag `v0.28.0` |
+| `rpi` (also `default`) | 0.29.0 | GitHub tag `v0.29.0` |
 | `rpi-orchestrator` | 0.1.6 | crates.io |
 | `rpi-subagents` | 0.1.17 | crates.io |
 
@@ -107,7 +107,7 @@ Refresh the hashes for a pinned release, or select a new version.
 ```sh
 nix develop -c bash scripts/update.sh rpi
 nix develop -c bash scripts/update.sh rpi stable
-nix develop -c bash scripts/update.sh rpi 0.28.0
+nix develop -c bash scripts/update.sh rpi 0.29.0
 ```
 
 Use `rpi-orchestrator` or `rpi-subagents` in the same commands to update an
@@ -116,7 +116,7 @@ hashing picks up any change to the source hash.
 
 ## References
 
-- [rpi 0.28.0 release](https://github.com/bigfish1913/pi-rust/releases/tag/v0.28.0)
+- [rpi 0.29.0 release](https://github.com/bigfish1913/pi-rust/releases/tag/v0.29.0)
 - [Orchestrator documentation](https://docs.rs/rpi-orchestrator/0.1.6/rpi_orchestrator/)
 - [Subagents crate](https://crates.io/crates/rpi-subagents)
 - [Rust packaging in nixpkgs](https://nixos.org/manual/nixpkgs/unstable/#compiling-rust-applications-with-cargo)
