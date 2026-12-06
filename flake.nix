@@ -33,7 +33,9 @@
           inherit (pkgs)
             rpi
             rpi-mcp-adapter
+            rpi-mcp-server
             rpi-orchestrator
+            rpi-run-stats
             rpi-subagents
             ;
           default = pkgs.rpi;
@@ -49,7 +51,9 @@
           inherit (pkgs)
             rpi
             rpi-mcp-adapter
+            rpi-mcp-server
             rpi-orchestrator
+            rpi-run-stats
             rpi-subagents
             ;
           rpi-version = pkgs.rpi.tests.version;

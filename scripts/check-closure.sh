@@ -3,13 +3,13 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
 if (( $# == 0 )); then
-  set -- rpi rpi-mcp-adapter rpi-orchestrator rpi-subagents
+  set -- rpi rpi-mcp-adapter rpi-mcp-server rpi-orchestrator rpi-run-stats rpi-subagents
 fi
 
 status=0
 for package in "$@"; do
   case "$package" in
-    rpi|rpi-mcp-adapter|rpi-orchestrator|rpi-subagents) ;;
+    rpi|rpi-mcp-adapter|rpi-mcp-server|rpi-orchestrator|rpi-run-stats|rpi-subagents) ;;
     *) echo "Unknown package: $package" >&2; exit 2 ;;
   esac
   printf '\n== %s ==\n' "$package"

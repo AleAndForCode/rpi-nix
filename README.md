@@ -20,16 +20,20 @@ nix run github:AleAndForCode/rpi-nix -- --version
 | --- | --- | --- |
 | `rpi` (also `default`) | 1.0.0 | GitHub tag `v1.0.0` |
 | `rpi-mcp-adapter` | 0.2.16 | crates.io |
+| `rpi-mcp-server` | 0.1.8 | crates.io |
 | `rpi-orchestrator` | 0.1.21 | crates.io |
+| `rpi-run-stats` | 0.1.10 | crates.io |
 | `rpi-subagents` | 0.1.21 | crates.io |
 
 The flake exposes `x86_64-linux` and `aarch64-linux` outputs. Builds and the
 offline plugin smoke test were verified on `x86_64-linux`. The `aarch64-linux`
-outputs were checked by evaluation. All three extensions are installed
-independently of the CLI. The MCP adapter lets rpi use MCP servers over stdio
-and Streamable HTTP. Orchestrator launches subprocesses and accepts per-task
-provider and model fields. Subagents delegates to host-managed children that
-inherit the parent session's provider, model, and thinking level.
+outputs were checked by evaluation. All five extensions are installed
+independently of the CLI. Run stats displays live runtime token, latency, tool,
+and cost metrics. The MCP adapter lets rpi use MCP servers over stdio and
+Streamable HTTP, while the MCP server exposes rpi agent capabilities as an MCP
+server. Orchestrator launches subprocesses and accepts per-task provider and
+model fields. Subagents delegates to host-managed children that inherit the
+parent session's provider, model, and thinking level.
 
 ## Build from a checkout
 
@@ -46,7 +50,9 @@ Build any native extension separately.
 
 ```sh
 nix build .#rpi-mcp-adapter -L -o result-mcp-adapter
+nix build .#rpi-mcp-server -L -o result-mcp-server
 nix build .#rpi-orchestrator -L -o result-orchestrator
+nix build .#rpi-run-stats -L -o result-run-stats
 nix build .#rpi-subagents -L -o result-subagents
 ```
 
@@ -68,8 +74,9 @@ inputs.rpi-nix.url = "github:AleAndForCode/rpi-nix";
 
 Use `inputs.rpi-nix.packages.${system}.rpi` to consume the package with this
 flake's pinned toolchain. To expose the packages as `pkgs.rpi`,
-`pkgs.rpi-mcp-adapter`, `pkgs.rpi-orchestrator`, and `pkgs.rpi-subagents`, apply
-the overlay. It uses the Rust toolchain from the package set you apply it to.
+`pkgs.rpi-mcp-adapter`, `pkgs.rpi-mcp-server`, `pkgs.rpi-orchestrator`,
+`pkgs.rpi-run-stats`, and `pkgs.rpi-subagents`, apply the overlay. It uses the
+Rust toolchain from the package set you apply it to.
 
 ```nix
 nixpkgs.overlays = [ inputs.rpi-nix.overlays.default ];
@@ -86,8 +93,14 @@ extension into rpi's default user extension directory.
   home.file.".rpi/agent/extensions/librpi_mcp_adapter.so".source =
     "${pkgs.rpi-mcp-adapter}/lib/librpi_mcp_adapter.so";
 
+  home.file.".rpi/agent/extensions/librpi_mcp_server.so".source =
+    "${pkgs.rpi-mcp-server}/lib/librpi_mcp_server.so";
+
   home.file.".rpi/agent/extensions/librpi_orchestrator.so".source =
     "${pkgs.rpi-orchestrator}/lib/librpi_orchestrator.so";
+
+  home.file.".rpi/agent/extensions/librpi_run_stats.so".source =
+    "${pkgs.rpi-run-stats}/lib/librpi_run_stats.so";
 }
 ```
 
@@ -111,6 +124,15 @@ The MCP adapter reads server definitions from a project file such as
 It supports MCP servers over stdio and Streamable HTTP, but not legacy HTTP+SSE
 endpoints. Stdio servers must be available in the runtime `PATH` or referenced
 by an absolute path.
+
+The MCP adapter and MCP server serve opposite directions. The adapter connects
+rpi to external MCP servers. Loading `rpi-mcp-server` enables `rpi --mcp`, which
+exposes rpi's agent capabilities over MCP stdio. The MCP server starts a native
+`rpi --mode rpc` child, so a compatible `rpi` executable must be available in
+`PATH` or through `RPI_BIN`.
+
+Run stats adds a live runtime monitor. Use `/stats on` to show it or F8 to
+toggle it.
 
 Orchestrator launches the `rpi` executable as a subprocess and needs it on
 `PATH`. To update a Nix-managed installation, update the flake input.
@@ -137,15 +159,18 @@ nix develop -c bash scripts/update.sh rpi stable
 nix develop -c bash scripts/update.sh rpi 1.0.0
 ```
 
-Use `rpi-mcp-adapter`, `rpi-orchestrator`, or `rpi-subagents` in the same
-commands to update an extension. The updater evaluates the checkout on each pass
-so Cargo dependency hashing picks up any change to the source hash.
+Use `rpi-mcp-adapter`, `rpi-mcp-server`, `rpi-orchestrator`, `rpi-run-stats`, or
+`rpi-subagents` in the same commands to update an extension. The updater
+evaluates the checkout on each pass so Cargo dependency hashing picks up any
+change to the source hash.
 
 ## References
 
 - [rpi 1.0.0 release](https://github.com/bigfish1913/pi-rust/releases/tag/v1.0.0)
 - [MCP adapter crate](https://crates.io/crates/rpi-mcp-adapter)
+- [MCP server crate](https://crates.io/crates/rpi-mcp-server)
 - [Orchestrator documentation](https://docs.rs/rpi-orchestrator/0.1.21/rpi_orchestrator/)
+- [Run stats crate](https://crates.io/crates/rpi-run-stats)
 - [Subagents crate](https://crates.io/crates/rpi-subagents)
 - [Rust packaging in nixpkgs](https://nixos.org/manual/nixpkgs/unstable/#compiling-rust-applications-with-cargo)
 - [nix-update](https://github.com/Mic92/nix-update)
