@@ -9,16 +9,24 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rpi-mcp-adapter";
-  version = "0.2.11";
+  version = "0.2.16";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-fo0uL/XPdd0F7tdColcLfsypEyL4RAWobw7U25ZL6mo=";
+    hash = "sha256-AEsNJrQtxPvx+YOafiOU2l3ehi7AcgSCUBCp4t9VjXc=";
   };
 
-  cargoHash = "sha256-zr1siKwsIklWnkx919sC3KWkThtY5kiyyLWO/v5iitc=";
+  cargoHash = "sha256-7O9raXkxZLJJsn+WS27l816RfyuBpkzipCFOmtdKO+Y=";
 
   nativeBuildInputs = [ writableTmpDirAsHomeHook ];
+
+  postPatch = ''
+    # crates.io omits the unpublished path-only rpi-abi-test-support
+    # dev-dependency, so this integration target cannot compile from the
+    # published crate. The production library does not depend on it.
+    substituteInPlace Cargo.toml \
+      --replace-fail $'[[test]]\nname = "registration_isolation"\npath = "tests/registration_isolation.rs"\n' ""
+  '';
 
   # A native cdylib, not an executable or an npm extension.
   cargoBuildFlags = [ "--lib" ];

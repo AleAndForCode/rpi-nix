@@ -8,14 +8,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rpi-subagents";
-  version = "0.1.17";
+  version = "0.1.21";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-5DfZABAoN0O8BBGDv1TvFHvaCxrq+B8FHFcgwgVOs9A=";
+    hash = "sha256-jlwHyyKAYPdDvKlXJKB4jGkJN3SS5bXhyXLt13SnY70=";
   };
 
-  cargoHash = "sha256-B8NPABGhon2PgDwkLRxCAYj3QxgTPKoRj2+Pqpw6ZrM=";
+  cargoHash = "sha256-RWQz4M8ZTk6Ea6UcJs8Qk56qA1//DdO6LTJpodhiXg0=";
 
   nativeBuildInputs = [ writableTmpDirAsHomeHook ];
 

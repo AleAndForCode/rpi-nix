@@ -6,22 +6,23 @@
   sqlite,
   writableTmpDirAsHomeHook,
   git,
+  coreutils,
   testers,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rpi";
-  version = "0.29.0";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "bigfish1913";
     repo = "pi-rust";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hQXH3lN/4ZnbknFN+rNrfnFDzx9+fEefLssn+cGVXgw=";
+    hash = "sha256-zUvAOB3uB245NjCQN/Rv4KZdqEOxur+5quTX1hCXfqY=";
   };
 
-  cargoHash = "sha256-0r+poZ1dPhHWtMWoFjvpFE8Ls/nY2csrorykA1URO8A=";
+  cargoHash = "sha256-o4Bb3hPjPbfU/MZEH0o9n/eTlDJRTas8+zoOMdEJwRc=";
 
   nativeBuildInputs = [
     pkg-config
@@ -39,6 +40,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     substituteInPlace crates/rpi-cli/tests/resource_management.rs \
       --replace-fail '("update", 0o7754)' '("update", 0o1754)' \
       --replace-fail '("reinstall", 0o4755)' '("reinstall", 0o1755)'
+
+    # The Nix build sandbox does not provide these utilities under /bin.
+    substituteInPlace crates/rpi-cli/src/host/bindings_tests.rs \
+      --replace-fail '/bin/sleep' '${coreutils}/bin/sleep' \
+      --replace-fail '/bin/pwd' '${coreutils}/bin/pwd' \
+      --replace-fail '/bin/cat' '${coreutils}/bin/cat'
   '';
 
   env = {
@@ -57,7 +64,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "rpi"
   ];
 
-  nativeCheckInputs = [ git ];
+  nativeCheckInputs = [
+    coreutils
+    git
+  ];
   checkType = "debug";
   cargoTestFlags = [
     "--workspace"
@@ -65,6 +75,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--no-fail-fast"
   ];
   doCheck = true;
+
+  # The local Nix builder attaches a TTY to stdout. Pipe the test output so
+  # the upstream no-TTY clipboard guard exercises the environment it expects.
+  checkPhase = ''
+    set -o pipefail
+    cargoCheckHook 2>&1 | tee cargo-test.log
+  '';
 
   postInstall = ''
     test -x "$out/bin/rpi"
