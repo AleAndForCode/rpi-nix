@@ -18,9 +18,9 @@ nix run github:AleAndForCode/rpi-nix -- --version
 
 | Attribute | Version | Source |
 | --- | --- | --- |
-| `rpi` (also `default`) | 1.0.0 | GitHub tag `v1.0.0` |
-| `rpi-mcp-adapter` | 0.2.16 | crates.io |
-| `rpi-mcp-server` | 0.1.8 | crates.io |
+| `rpi` (also `default`) | 1.0.1 | GitHub tag `v1.0.1` |
+| `rpi-mcp-adapter` | 0.2.17 | crates.io |
+| `rpi-mcp-server` | 0.1.10 | crates.io |
 | `rpi-orchestrator` | 0.1.21 | crates.io |
 | `rpi-run-stats` | 0.1.10 | crates.io |
 | `rpi-subagents` | 0.1.21 | crates.io |
@@ -156,7 +156,7 @@ Refresh the hashes for a pinned release, or select a new version.
 ```sh
 nix develop -c bash scripts/update.sh rpi
 nix develop -c bash scripts/update.sh rpi stable
-nix develop -c bash scripts/update.sh rpi 1.0.0
+nix develop -c bash scripts/update.sh rpi 1.0.1
 ```
 
 Use `rpi-mcp-adapter`, `rpi-mcp-server`, `rpi-orchestrator`, `rpi-run-stats`, or
@@ -166,7 +166,7 @@ change to the source hash.
 
 ## References
 
-- [rpi 1.0.0 release](https://github.com/bigfish1913/pi-rust/releases/tag/v1.0.0)
+- [rpi 1.0.1 release](https://github.com/bigfish1913/pi-rust/releases/tag/v1.0.1)
 - [MCP adapter crate](https://crates.io/crates/rpi-mcp-adapter)
 - [MCP server crate](https://crates.io/crates/rpi-mcp-server)
 - [Orchestrator documentation](https://docs.rs/rpi-orchestrator/0.1.21/rpi_orchestrator/)
