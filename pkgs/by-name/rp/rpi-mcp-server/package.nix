@@ -8,14 +8,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rpi-mcp-server";
-  version = "0.1.10";
+  version = "0.1.11";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-k2e4KauKFcy9zT5MpvBBp7xHwNQ1pnnvZJvGcGt1bmA=";
+    hash = "sha256-zQ7xGJdNkh3PiZtmPuL++mfo27qC2s6scuTXzUcL0Fg=";
   };
 
-  cargoHash = "sha256-UfMSSOH/dXfI54NDOtyngxMJC7Yeru21cauJJw57AqQ=";
+  cargoHash = "sha256-7QZNT0G5iSCMzrlboJY2vN2dut6wXeepUlPHefP2epM=";
 
   nativeBuildInputs = [ writableTmpDirAsHomeHook ];
 

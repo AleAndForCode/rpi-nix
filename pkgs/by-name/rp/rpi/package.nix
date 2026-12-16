@@ -13,16 +13,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rpi";
-  version = "1.0.1";
+  version = "1.2.1";
 
   src = fetchFromGitHub {
     owner = "bigfish1913";
     repo = "pi-rust";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aYmsaLNedMGu1ISrHirLFgmsE31sodh6kLgWoIb/Fh4=";
+    hash = "sha256-4RPIoRvDo7m87l4X/AcGFTq8Bo8hI4lIKTCeOE9zXUs=";
   };
 
-  cargoHash = "sha256-7zjd1tP9SERKl42SugAxdICeS9GDKL+eM56dSdOmn3Q=";
+  cargoHash = "sha256-r5rXZvkV2GTFa3KPFyOipUpO2+NjS2Dxe+tRZrzD9XE=";
 
   nativeBuildInputs = [
     pkg-config
